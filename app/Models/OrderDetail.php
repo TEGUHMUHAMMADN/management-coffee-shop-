@@ -11,7 +11,7 @@ class OrderDetail extends Model
 {
     use HasFactory;
 
-    // Nama tabel sudah benar karena menggunakan konvensi Laravel (order_details)
+    // Nama tabel 
     protected $fillable = [
         'order_id',
         'product_id',

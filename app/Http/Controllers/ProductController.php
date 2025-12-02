@@ -11,7 +11,7 @@ use Illuminate\Support\Facades\Auth;
 class ProductController extends Controller
 {
     // =====================================================
-    // ADMIN PRODUCT LIST (FILTER CATEGORY + PAGINATION)
+    // ADMIN PRODUCT 
     // =====================================================
     public function index(Request $request)
     {

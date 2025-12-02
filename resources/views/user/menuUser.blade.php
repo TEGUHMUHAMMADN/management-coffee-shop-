@@ -1,7 +1,7 @@
 <x-app-layout>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"/>
 
-    {{-- Kategori dari database (jangan ubah huruf & tanda) --}}
+    {{-- Kategori dari database --}}
     @php
         $categories = [
             'coffee' => 'Coffee',
@@ -39,7 +39,7 @@
                         placeholder="Cari kopi..." 
                         class="w-full md:flex-1 border border-gray-300 rounded-lg px-3 py-2 text-sm shadow-sm">
 
-                    {{-- CATEGORY --}}
+                    {{-- KATEGORI --}}
                     <select name="category" 
                         class="w-full md:w-52 border border-gray-300 px-3 py-2 rounded-lg text-sm shadow-sm">
                         <option value="">Semua Kategori</option>
@@ -52,7 +52,7 @@
                         @endforeach
                     </select>
 
-                    {{-- SORTING --}}
+                    {{-- SORT --}}
                     <select name="sort" class="w-full md:w-52 border border-gray-300 px-3 py-2 rounded-lg text-sm shadow-sm">
                         <option value="">Urutkan</option>
                         <option value="price_asc"  {{ request('sort') == 'price_asc' ? 'selected' : '' }}>Harga Termurah</option>
@@ -80,7 +80,7 @@
                     <div class="bg-white rounded-xl shadow-lg overflow-hidden flex flex-col hover:shadow-2xl hover:-translate-y-1 transition">
 
                         <div class="h-48 relative">
-                            <img src="{{ asset('storage/' . ($product->image_path ?? 'images/placeholder-coffee.png')) }}"
+                            <img src="{{ asset('storage/' . ($product->image ?? 'images/placeholder-coffee.png')) }}"
                                  class="w-full h-full object-cover">
 
                             @if($product->price > 40000)

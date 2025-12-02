@@ -231,7 +231,7 @@ class OrderController extends Controller
             // 3. Pengalihan Sukses
             return redirect()->route('orders.history')->with('success', 'Pesanan Anda telah berhasil diproses. Silakan tunggu konfirmasi Admin!');
         } catch (\Exception $e) {
-            \Log::error('Order creation failed: ' . $e->getMessage());
+            Log::error('Order creation failed: ' . $e->getMessage());
             return redirect()->route('user.cartUser')->with([
                 'error' => 'Gagal memproses pesanan. Silakan coba lagi.',
                 'debug_error' => $e->getMessage(), //tambahan untuk menampilkan error ke view

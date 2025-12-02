@@ -77,10 +77,15 @@
 
                     {{-- GAMBAR PRODUK --}}
                     <div class="h-32 bg-[#f2e8df] flex items-center justify-center relative">
-                        <img src="{{ asset('storage/' . ($product->image_path ?? 'images/placeholder-coffee.png')) }}"
+
+                        {{-- FIX SATU-SATUNYA YANG DIUBAH --}}
+                        <img src="{{ asset('storage/' . ($product->image ?? 'images/placeholder-coffee.png')) }}"
                             alt="{{ $product->name }}"
                             class="w-full h-full object-cover">
-                        <span class="absolute top-2 left-2 text-xs font-semibold text-[#4e3620] bg-[#d7b89a] px-2 py-1 rounded-full shadow-md">BLEND BARU</span>
+
+                        <span class="absolute top-2 left-2 text-xs font-semibold text-[#4e3620] bg-[#d7b89a] px-2 py-1 rounded-full shadow-md">
+                            BLEND BARU
+                        </span>
                     </div>
 
                     <div class="p-5 flex flex-col flex-grow">

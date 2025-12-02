@@ -18,7 +18,7 @@ use App\Models\Order;
 use App\Models\Contact;
 
 // =========================================================
-// 🏠 RUTE UTAMA (PUBLIC & AUTH)
+//  RUTE UTAMA (PUBLIC & AUTH)
 // =========================================================
 
 Route::get('/', fn() => view('welcome'));
@@ -30,7 +30,7 @@ Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])
 
 
 // =========================================================
-// 👤 RUTE UNTUK USER (DILINDUNGI AUTH & VERIFIED)
+//  RUTE UNTUK USER (DILINDUNGI AUTH & VERIFIED)
 // =========================================================
 
 Route::middleware(['auth', 'verified'])->group(function () {
@@ -95,7 +95,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
 
 // =========================================================
-// 🛠️ RUTE UNTUK ADMIN (DILINDUNGI AUTH & ADMIN MIDDLEWARE)
+//  RUTE UNTUK ADMIN (DILINDUNGI AUTH & ADMIN MIDDLEWARE)
 // =========================================================
 
 Route::middleware(['auth', 'admin'])
@@ -161,7 +161,7 @@ Route::middleware(['auth', 'admin'])
     });
 
 // =========================================================
-// 🔒 AUTH ROUTES DEFAULT
+//  AUTH ROUTES DEFAULT
 // =========================================================
 
 require __DIR__ . '/auth.php';
